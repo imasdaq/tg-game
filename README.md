@@ -1,11 +1,56 @@
-you can use this code for your game and another different things
+# tg-game
 
-this code requires various libraries and is in python.
+Русскоязычная RPG для Telegram. Выберите воина, мага или вора, отправляйтесь в приключения и выполняйте задания. В игре есть питомцы, магазин, кланы и пошаговые дуэли. В этой версии нет ставок и платных случайных кейсов.
 
-and this is my first +-project :>
+## Быстрый старт
 
+Понадобятся Python 3.10 или новее и токен бота от [@BotFather](https://t.me/BotFather). Выполняйте команды из корня проекта. Введите токен в скрытом приглашении. Он действует в текущей сессии терминала.
 
+### Windows · PowerShell
 
-for start python-telegram-bot==13.7
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:BOT_TOKEN = (Get-Credential -UserName bot -Message 'Введите токен в поле пароля').GetNetworkCredential().Password
+.\.venv\Scripts\python.exe run_bot.py
+```
 
-this code initially write on russian language. you can translate code with AI on your language.
+### Linux и macOS · Bash
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+read -rsp "BOT_TOKEN: " BOT_TOKEN
+export BOT_TOKEN
+python run_bot.py
+```
+
+На сервере передайте `BOT_TOKEN` через настройки окружения и запустите `python run_bot.py` или `sh start_bot.sh`. Бот получает сообщения через long polling. Для остановки нажмите Ctrl+C. Не публикуйте токен в коде, логах или снимках экрана.
+
+## Первое приключение
+
+Откройте чат с ботом, отправьте `/start` и выберите класс. Введите `/adventure`, чтобы начать приключение. Во время боя используйте кнопки под последним сообщением. Команда `/help` показывает все команды.
+
+| Действие | Команды |
+| --- | --- |
+| Персонаж и предметы | `/status`, `/inventory`, `/use_potion`, `/pets` |
+| Задания и награды | `/quests`, `/achievements`, `/daily` |
+| Покупки и улучшения | `/shop`, `/business`, `/spend` |
+| Кланы и дуэли | `/clans`, `/pvp`, `/pvp_challenge ID` |
+
+## Сохранения
+
+Бот хранит персонажей в `game_data.json`, а кланы в `clans_data.json` в рабочем каталоге. Запускайте один экземпляр бота на каталог. На хостинге используйте постоянный диск. Незавершённые бои и приглашения на дуэль остаются в памяти до перезапуска.
+
+Перед обновлением остановите бота и сделайте копии обоих файлов. Для первого запуска файлы не нужны. Если бот сообщает о повреждённом JSON, проверьте указанный файл и восстановите его из копии. Каждое сохранение заменяется отдельно после успешной записи.
+
+## Разработка
+
+- `run_bot.py` и `start_bot.sh` запускают бота.
+- `gamecode_ru.py` обрабатывает команды и игровые события.
+- `catalog.py` задаёт характеристики классов, предметы и награды.
+- `storage.py` читает и записывает сохранения.
+- `test_game.py` проверяет игру на временных данных без обращения к Telegram.
+
+В окружении с установленными зависимостями выполните `python -m unittest -v`. В Windows без активации окружения используйте `.\.venv\Scripts\python.exe -m unittest -v`.

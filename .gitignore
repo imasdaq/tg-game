@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local configuration and player data
+.env
+.env.*
+gamecode_temp.py
+game_data.json
+clans_data.json
+.*.json.*.tmp
+*.log
